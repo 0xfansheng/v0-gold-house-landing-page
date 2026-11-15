@@ -47,21 +47,19 @@ function DownloadOption({ name, platform, version, versionLabel, href, icon }: {
   );
 }
 
-export default function DownloadModal({ locale, close, appVersions }: { locale: Locale; close: () => void; appVersions?: AppVersion[] }) {
+export default function DownloadModal({ locale, close }: { locale: Locale; close: () => void }) {
   const copy = translations[locale].download;
-  const [loadedVersions, setLoadedVersions] = useState<AppVersion[]>([]);
-  const versions = appVersions ?? loadedVersions;
+  const [versions, setVersions] = useState<AppVersion[]>([]);
 
   useEffect(() => {
-    if (appVersions) return;
     let cancelled = false;
 
     void loadDownloadVersions()
-      .then((result) => { if (!cancelled) setLoadedVersions(result); })
+      .then((result) => { if (!cancelled) setVersions(result); })
       .catch(() => { /* Keep download links available if the request fails. */ });
 
     return () => { cancelled = true; };
-  }, [appVersions]);
+  }, []);
 
   const iosVersion = versions.find((item) => item.platform === "ios")?.latestVersionCode;
   const androidVersion = versions.find((item) => item.platform === "android")?.latestVersionCode;

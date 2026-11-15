@@ -15,7 +15,9 @@ type ApiResponse<T> = {
 };
 
 export async function getAppVersions(): Promise<AppVersion[]> {
-  const response = await http.get<ApiResponse<AppVersion[]>>("/api/public/app-versions");
+  const response = await http.get<ApiResponse<AppVersion[]>>("/api/public/app-versions", {
+    headers: { "Cache-Control": "no-cache, no-store" },
+  });
 
   if (response.data.code !== 200) {
     throw new Error(response.data.message);

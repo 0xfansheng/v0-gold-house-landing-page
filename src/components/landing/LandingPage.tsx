@@ -9,7 +9,6 @@ import FlowField from "./FlowField";
 import Footer from "./Footer";
 import Header from "./Header";
 import DownloadModal from "./DownloadModal";
-import type { AppVersion } from "@/api";
 import { links } from "@/config/links";
 import { partners as brands } from "@/config/partners";
 import { useLandingLocale } from "@/i18n/LandingLocaleProvider";
@@ -271,7 +270,7 @@ function Closing({ locale, openDownload }: { locale: Locale; openDownload: () =>
   );
 }
 
-export default function LandingPage({ page = "home", appVersions }: { page?: "home" | "announcements"; appVersions: AppVersion[] }) {
+export default function LandingPage({ page = "home" }: { page?: "home" | "announcements" }) {
   const { locale, setLocale } = useLandingLocale();
   const [downloadOpen, setDownloadOpen] = useState(false);
   const copy = translations[locale];
@@ -305,7 +304,7 @@ export default function LandingPage({ page = "home", appVersions }: { page?: "ho
       </main>
       )}
       <Footer locale={locale} openDownload={() => setDownloadOpen(true)} page={page} />
-      {downloadOpen ? <DownloadModal locale={locale} close={() => setDownloadOpen(false)} appVersions={appVersions} /> : null}
+      {downloadOpen ? <DownloadModal locale={locale} close={() => setDownloadOpen(false)} /> : null}
     </div>
   );
 }
