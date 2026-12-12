@@ -38,12 +38,12 @@ const productTabMedia = [
 function LogoMarquee() {
   return (
     <div className="logo-marquee" aria-label="GoldHouse ecosystem partners">
-      <div className="logo-track">
-        {[0, 1, 2, 3].map((group) => (
+      <div className="logo-track" style={{ animationDuration: `${brands.length * 1.4}s` }}>
+        {[0, 1].map((group) => (
           <div className="logo-group" key={group} aria-hidden={group > 0}>
             {brands.map((brand) => (
               <div className="logo-item" key={brand.name}>
-                <img src={brand.icon} alt="" />
+                <img src={brand.icon} alt="" loading="lazy" decoding="async" />
                 <span>{brand.name}</span>
               </div>
             ))}
